@@ -71,11 +71,17 @@ export function apply(ctx, config = {}) {
 
   const sectionText = cfg.sectionText ?? buildSection(cfg)
 
-  ctx.systemPrompt.section({
-    name: 'dsh-search-pull:rule',
-    order: cfg.order,
-    text: sectionText,
-  })
+  // Own the registration with this plugin's effect scope so disabling or
+  // reloading the plugin withdraws the section instead of leaving it behind.
+  ctx.effect(
+    () =>
+      ctx.systemPrompt.section({
+        name: 'dsh-search-pull:rule',
+        order: cfg.order,
+        text: sectionText,
+      }),
+    'dsh-search-pull:rule',
+  )
 
   // Audit only: never touches the prompt, so it cannot affect caching.
   ctx.on('tools/execute', (exec, next) => {

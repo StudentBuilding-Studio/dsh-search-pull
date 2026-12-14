@@ -1,6 +1,6 @@
 {
   "name": "dsh-search-pull",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "A static prompt section that makes the agent reach for the built-in web_search before answering questions about existing libraries, versions, errors or selection, plus an optional JSONL audit trail.",
   "icon": "icon.svg",
   "type": "module",
@@ -17,7 +17,8 @@
     "assets/icon-512.png"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.1"
   },
   "keywords": [
     "deepseek-harness",
